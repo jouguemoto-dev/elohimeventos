@@ -1,0 +1,79 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAuthorized() {
+      return isSignedIn() && isEmailVerified() && (
+        request.auth.token.email == 'jouguemoto@gmail.com' ||
+        getUserData().role in ['admin', 'leader']
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // 1. Users
+    match /users/{userId} {
+      allow get: if isSignedIn() && request.auth.uid == userId;
+      allow read, write: if isAuthorized();
+    }
+
+    // 2. Invitations
+    match /invitations/{invId} {
+      allow get: if isSignedIn();
+      allow list: if isAuthorized();
+      allow create, delete: if isAuthorized();
+    }
+
+    // 3. Events
+    match /events/{eventId} {
+      allow get: if true; // Public can see event to register
+      allow list: if true; // Public can browse events
+      
+      allow create: if isAuthorized() && 
+        incoming().theme is string && incoming().theme.size() <= 200 &&
+        incoming().createdBy == request.auth.uid;
+      
+      allow update: if isAuthorized() && 
+        request.resource.data.diff(resource.data).affectedKeys()
+        .hasOnly(['theme', 'imagePath', 'location', 'startDate', 'endDate', 'responsibles', 'moreInfo', 'isPaid', 'value', 'paymentMethods']);
+      
+      allow delete: if isAuthorized();
+
+      // Registrations Subcollection
+      match /registrations/{regId} {
+        // Public can register
+        allow create: if incoming().fullName is string && 
+          incoming().fullName.size() <= 200 &&
+          incoming().email is string &&
+          incoming().eventId == eventId;
+
+        // Only authorized can view registrations
+        allow read, list: if isAuthorized();
+      }
+    }
+  }
+}

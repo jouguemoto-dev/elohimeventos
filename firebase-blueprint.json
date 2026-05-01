@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "Event": {
+      "title": "Church Event",
+      "description": "An event managed by the church leadership.",
+      "type": "object",
+      "properties": {
+        "theme": { "type": "string", "description": "The main theme or title of the event." },
+        "imagePath": { "type": "string", "description": "Storage path or URL for the event image." },
+        "location": { "type": "string", "description": "Physical or digital location." },
+        "startDate": { "type": "string", "format": "date", "description": "Start date of the event." },
+        "endDate": { "type": "string", "format": "date", "description": "End date of the event." },
+        "responsibles": { "type": "string", "description": "Names of those in charge." },
+        "moreInfo": { "type": "string", "description": "Additional details." },
+        "isPaid": { "type": "boolean", "description": "Whether the event costs money." },
+        "value": { "type": "number", "description": "Price if paid." },
+        "paymentMethods": { "type": "array", "description": "Accepted payment methods." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "description": "UID of the leader who created it." }
+      },
+      "required": ["theme", "location", "startDate", "endDate", "createdBy"]
+    },
+    "Registration": {
+      "title": "Event Registration",
+      "description": "A registration record for a specific event.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "gender": { "type": "string" },
+        "cpf": { "type": "string" },
+        "birthDate": { "type": "string", "format": "date" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "healthInfo": {
+          "type": "object",
+          "properties": {
+            "hasAllergy": { "type": "string" },
+            "allergyDetails": { "type": "string" },
+            "hasMedicalCondition": { "type": "string" },
+            "medicalConditionDetails": { "type": "string" },
+            "usesMedication": { "type": "string" },
+            "medicationDetails": { "type": "string" },
+            "hasDietaryRestriction": { "type": "string" },
+            "dietaryRestrictionDetails": { "type": "string" }
+          }
+        },
+        "guardianInfo": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "phone": { "type": "string" },
+            "relationship": { "type": "string" }
+          }
+        },
+        "eventId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "eventId"]
+    },
+    "AppUser": {
+      "title": "App User",
+      "description": "User profile for church leaders and administrators.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "leader"] },
+        "displayName": { "type": "string" }
+      }
+    },
+    "Invitation": {
+      "title": "Member Invitation",
+      "description": "An invitation for a new church leader.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "invitedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "events": {
+      "schema": "Event",
+      "description": "Collection of all church events."
+    },
+    "events/{eventId}/registrations": {
+      "schema": "Registration",
+      "description": "Subcollection of registrations for a specific event."
+    },
+    "users": {
+      "schema": "AppUser",
+      "description": "Authorized leaders and administrators."
+    },
+    "invitations": {
+      "schema": "Invitation",
+      "description": "Pending invitations for leaders."
+    }
+  }
+}

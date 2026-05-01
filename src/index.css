@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#020205] text-gray-200 font-sans selection:bg-cyan-500/40 overflow-x-hidden;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/[0.02] backdrop-blur-2xl border border-white/5 shadow-[0_8px_32px_0_rgba(0,0,0,0.8)];
+  background-image: radial-gradient(circle at top left, rgba(255,255,255,0.03) 0%, transparent 40%);
+}
+
+.neon-glow {
+  @apply shadow-[0_0_20px_rgba(34,211,238,0.2)];
+}
+
+.neon-text {
+  @apply text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)];
+}
+
+.input-futuristic {
+  @apply w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3.5 text-white outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50 transition-all duration-500 placeholder:text-gray-700/80;
+}
+
+.input-readonly {
+  @apply bg-cyan-500/[0.02] border-cyan-500/10 text-cyan-400 tracking-wider font-mono cursor-default;
+}
+
+.label-futuristic {
+  @apply block text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-500/80 mb-2.5 ml-1;
+}
+
+.radio-group {
+  @apply flex flex-wrap gap-5 mt-2 p-1;
+}
+
+.radio-item {
+  @apply flex items-center gap-3 cursor-pointer;
+}
+
+.radio-futuristic {
+  @apply appearance-none w-5 h-5 rounded-full border border-white/10 bg-white/5 checked:bg-cyan-500 checked:border-[4px] checked:border-[#020205] focus:outline-none cursor-pointer transition-all duration-500 group-hover:border-cyan-500/50;
+}
+
+/* Section Header styling */
+.section-header {
+  @apply flex items-center gap-5 mb-10;
+}
+
+.section-icon {
+  @apply p-4 bg-cyan-500/5 rounded-2xl border border-cyan-500/10 text-cyan-400 shadow-[inset_0_0_15px_rgba(34,211,238,0.05)];
+}
+
+.upload-area {
+  @apply w-full h-48 border-2 border-dashed border-white/10 rounded-3xl flex flex-col items-center justify-center gap-3 cursor-pointer transition-all duration-500 hover:border-cyan-500/50 hover:bg-cyan-500/[0.02];
+}
+
+.upload-area-active {
+  @apply border-cyan-500 bg-cyan-500/5 scale-[1.01];
+}
+
+.nav-button {
+  @apply px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300;
+}
+
+.checkbox-futuristic {
+  @apply appearance-none w-5 h-5 rounded-md border border-white/10 bg-white/5 checked:bg-cyan-500 checked:after:content-['✓'] checked:after:flex checked:after:justify-center checked:after:items-center checked:after:text-black checked:after:font-bold focus:outline-none cursor-pointer transition-all duration-300;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #020205;
+}
+::-webkit-scrollbar-thumb {
+  background: #11111a;
+  border-radius: 10px;
+  border: 2px solid #020205;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1a1a2e;
+}
+
+/* Calendar input fix for Chrome/Futuristic feel */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) hue-rotate(170deg) brightness(1.5);
+  cursor: pointer;
+}
